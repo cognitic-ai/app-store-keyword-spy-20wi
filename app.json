@@ -1,6 +1,6 @@
 {
   "expo": {
-    "icon": "https://agent.expo.app/static/icon.png",
+    "icon": "https://storage.googleapis.com/expo-agent-images-production/production/620f559d-cb1b-46cc-b47f-0f98d70bec9c/019c64e2-ac0c-7d7c-a58c-0381290a63e8/48e90fec-37cc-49d0-9ddd-877cae5941f4",
     "orientation": "default",
     "scheme": "acme",
     "userInterfaceStyle": "automatic",
@@ -15,7 +15,8 @@
       "expo-font",
       "expo-image",
       "expo-router",
-      "expo-web-browser"
+      "expo-web-browser",
+      "@bacons/apple-colors"
     ],
     "name": "App Store Keyword Spy",
     "owner": "bacon"

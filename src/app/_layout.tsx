@@ -15,9 +15,8 @@ export default function Layout() {
 function TabsLayout() {
   if (process.env.EXPO_OS === "web") {
     return <WebTabsLayout />;
-  } else {
-    return <NativeTabsLayout />;
   }
+  return <NativeTabsLayout />;
 }
 
 function WebTabsLayout() {
@@ -41,17 +40,30 @@ function WebTabsLayout() {
       }}
     >
       <WebTabs.Screen
-        name="index"
+        name="(search)"
         options={{
-          title: "Home",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
+          title: "Search",
+          tabBarIcon: (props) => (
+            <MaterialIcons {...props} name="search" />
+          ),
         }}
       />
       <WebTabs.Screen
-        name="info"
+        name="(keywords)"
         options={{
-          title: "Info",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+          title: "Keywords",
+          tabBarIcon: (props) => (
+            <MaterialIcons {...props} name="label" />
+          ),
+        }}
+      />
+      <WebTabs.Screen
+        name="(competitors)"
+        options={{
+          title: "Competitors",
+          tabBarIcon: (props) => (
+            <MaterialIcons {...props} name="people" />
+          ),
         }}
       />
     </WebTabs>
@@ -61,24 +73,59 @@ function WebTabsLayout() {
 function NativeTabsLayout() {
   return (
     <NativeTabs>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="(search)">
+        <NativeTabs.Trigger.Label>Search</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: { default: "house", selected: "house.fill" } },
+            ios: {
+              sf: {
+                default: "magnifyingglass",
+                selected: "magnifyingglass",
+              },
+            },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="search"
+                />
+              ),
             },
           })}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="(keywords)">
+        <NativeTabs.Trigger.Label>Keywords</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: "cursorarrow.rays" },
+            ios: {
+              sf: { default: "tag", selected: "tag.fill" },
+            },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="label"
+                />
+              ),
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="(competitors)">
+        <NativeTabs.Trigger.Label>Competitors</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: {
+              sf: { default: "person.2", selected: "person.2.fill" },
+            },
+            default: {
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="people"
+                />
+              ),
             },
           })}
         />
